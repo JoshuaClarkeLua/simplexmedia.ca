@@ -6,14 +6,18 @@
 <title>Privacy Policy - Clip Framework by Simplex Media</title>
 <meta name="description" content="What Clip Framework reads from connected YouTube and TikTok accounts, where it is kept, who receives it and how to have it deleted.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/plex-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="band">
 <header class="wrap top">
 <a class="name" href="./"><img src="favicon.svg" alt="">Simplex Media</a>
-<a href="privacy">Privacy Policy</a>
-<a href="tos">Terms of Service</a>
+<nav aria-label="Main">
+<a href="clip-framework">Clip Framework</a>
+<a href="privacy" aria-current="page">Privacy<span> Policy</span></a>
+<a href="tos">Terms<span> of Service</span></a>
+</nav>
 </header>
 <div class="wrap title">
 <h1>Privacy Policy</h1>
@@ -120,13 +124,16 @@
 </main>
 <footer>
 <div class="wrap">
-<span class="who">Simplex Media · <a href="mailto:simplexmedia.ca@gmail.com">simplexmedia.ca@gmail.com</a></span>
+<div class="who"><strong>Simplex Media</strong><a href="mailto:simplexmedia.ca@gmail.com">simplexmedia.ca@gmail.com</a></div>
+<nav aria-label="Footer">
 <a href="./">Home</a>
+<a href="clip-framework">Clip Framework</a>
 <a href="privacy">Privacy Policy</a>
 <a href="tos">Terms of Service</a>
+</nav>
 </div>
 </footer>
 <script>/* opened as a file: the pages need their full file names */
-if (location.protocol === "file:") for (const a of document.querySelectorAll("a")) { const h = a.getAttribute("href"); if (h === "./") a.href = "index.html"; else if (h === "privacy" || h === "tos") a.href = h + ".html"; }</script>
+if (location.protocol === "file:") for (const a of document.querySelectorAll("a")) { const h = a.getAttribute("href"); if (h === "./") a.href = "index.html"; else if (/^(clip-framework|privacy|tos)$/.test(h)) a.href = h + ".html"; }</script>
 </body>
 </html>
