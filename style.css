@@ -62,7 +62,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 header.site { position: sticky; top: 0; z-index: 20; height: var(--head); padding: 16px clamp(10px, 2vw, 24px) 0; pointer-events: none; }
 .bar { pointer-events: auto; max-width: 1200px; margin-inline: auto; min-height: 68px; display: flex; align-items: center; padding: 8px 10px 8px 18px; background: #fff; border-radius: 20px; box-shadow: 0 1px 2px rgb(0 0 0 / .1), 0 10px 30px rgb(0 0 0 / .12); }
 .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ink); font-size: 1.2rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
-.mark { width: 38px; height: 38px; flex: none; }
+.mark { width: 40px; height: 40px; flex: none; }
 .menu { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-left: 36px; }
 .menu nav { display: flex; gap: 4px; }
 .menu nav a { display: flex; align-items: center; min-height: 44px; padding: 2px 16px 0; border-radius: 12px; color: var(--soft); font-size: .97rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s; }
@@ -96,10 +96,11 @@ section.wrap { padding-top: clamp(64px, 8vw, 112px); }
 section h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.035em; line-height: 1.04; }
 .top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px 48px; align-items: end; margin-bottom: 36px; }
 .top p { color: var(--soft); font-size: 1.1rem; max-width: 34em; justify-self: end; }
-.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.tiles article { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; min-height: 250px; padding: clamp(24px, 3vw, 40px); border-radius: var(--round); }
-.tiles h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); letter-spacing: -.035em; }
-.tiles p { max-width: 26em; font-size: 1.1rem; line-height: 1.5; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 20px; }
+.tiles article { padding: clamp(24px, 3vw, 40px); border-radius: var(--round); }
+.tiles h3 { display: flex; align-items: center; gap: 14px; font-size: clamp(1.6rem, 2.6vw, 2.2rem); letter-spacing: -.035em; }
+.tiles h3 svg { width: 1.35em; height: 1.35em; flex: none; fill: currentColor; }
+.tiles p { margin-top: 14px; max-width: 26em; font-size: 1.1rem; line-height: 1.5; }
 .tiles .deep { background: var(--deep); color: #fff; } .tiles .sun { background: var(--sun); color: var(--on-sun); } .tiles .mint { background: var(--tile3); } .tiles .mist { background: var(--tile4); }
 .panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 72px); align-items: center; background: var(--deep); color: #fff; border-radius: 32px; padding: clamp(28px, 5vw, 72px); }
 .panel h2 { font-size: clamp(1.9rem, 3.4vw, 2.75rem); margin-bottom: 22px; }
@@ -152,7 +153,6 @@ code { font-size: .9em; overflow-wrap: anywhere; }
 footer.site-end { margin-top: clamp(64px, 8vw, 112px); background: var(--deep); color: var(--on-deep); }
 .cols { display: grid; grid-template-columns: minmax(0, 2fr) repeat(2, minmax(0, 1fr)) minmax(0, 1.5fr); gap: 40px 32px; padding-block: 72px 56px; }
 .cols .brand { color: #fff; }
-.mb { fill: var(--deep-up); }
 .cols p { margin-top: 16px; max-width: 26em; }
 .cols h2 { font-size: 1rem; letter-spacing: 0; color: #fff; margin-bottom: 10px; }
 .cols > div:not(.about) a { display: block; padding: 7px 0; color: inherit; text-decoration: none; transition: color .15s; }
@@ -188,8 +188,7 @@ footer.site-end { margin-top: clamp(64px, 8vw, 112px); background: var(--deep); 
 }
 @media (max-width: 620px) {
   .tiles, .pair, .steps { grid-template-columns: minmax(0, 1fr); }
-  .tiles, .pair { gap: 14px; }
-  .tiles article { min-height: 190px; gap: 28px; }
+  .tiles, .pair { gap: 14px; } .tiles { grid-auto-rows: auto; }
   .panel, .ask { border-radius: 26px; padding: 32px 22px; }
   .say .btn, .under .btn, .panel .btn, .ask .btn, .note .btn { flex: 1 1 auto; }
 }
