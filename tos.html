@@ -10,21 +10,19 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="band">
-<header class="wrap top">
-<a class="name" href="./"><img src="favicon.svg" alt="">Simplex Media</a>
-<nav aria-label="Main">
-<a href="clip-create">Clip Create</a>
-<a href="privacy">Privacy<span> Policy</span></a>
-<a href="tos" aria-current="page">Terms<span> of Service</span></a>
-</nav>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site">
+<div class="bar">
+<a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mb"/><path d="M10 7v18M22 7v18" stroke="var(--pop)" stroke-width="3" stroke-linecap="round"/><path d="M14 12.500v7l5-3.500z" fill="#fff"/></svg>Simplex Media</a>
+<button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><span></span><span></span></button>
+<div class="menu" id="menu">
+<nav aria-label="Main"><a href="./">Home</a><a href="clip-create">Clip Create</a><a href="privacy">Privacy Policy</a><a href="tos" aria-current="page">Terms of Service</a></nav>
+<a class="btn dark" href="./#contact">Get in touch</a>
+</div>
+</div>
 </header>
-<div class="wrap title">
-<h1>Terms of Service</h1>
-<p class="date">Last updated: December 29, 2026</p>
-</div>
-</div>
-<main class="wrap policy">
+<div class="hero deep short"><div class="wrap"><h1>Terms of Service</h1><p>Last updated: December 29, 2026</p></div></div>
+<main id="main" class="wrap policy">
 <details class="toc">
 <summary>On this page</summary>
 <ul>
@@ -90,18 +88,25 @@
 <p>Write to Simplex Media at <a href="mailto:simplexmedia.ca@gmail.com">simplexmedia.ca@gmail.com</a>.</p>
 </article>
 </main>
-<footer>
+<footer class="site-end">
 <div class="wrap">
-<div class="who"><strong>Simplex Media</strong><a href="mailto:simplexmedia.ca@gmail.com">simplexmedia.ca@gmail.com</a></div>
-<nav aria-label="Footer">
-<a href="./">Home</a>
-<a href="clip-create">Clip Create</a>
-<a href="privacy">Privacy Policy</a>
-<a href="tos">Terms of Service</a>
-</nav>
+<div class="cols">
+<div class="about"><a class="brand" href="./"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" class="mb"/><path d="M10 7v18M22 7v18" stroke="var(--pop)" stroke-width="3" stroke-linecap="round"/><path d="M14 12.500v7l5-3.500z" fill="#fff"/></svg>Simplex Media</a><p>Promotional media and advertising for products, creators, influencers, companies and services.</p></div>
+<div><h2>Pages</h2><a href="./">Home</a><a href="clip-create">Clip Create</a></div>
+<div><h2>Legal</h2><a href="privacy">Privacy Policy</a><a href="tos">Terms of Service</a></div>
+<div><h2>Contact</h2><a href="mailto:simplexmedia.ca@gmail.com">simplexmedia.ca@gmail.com</a></div>
+</div>
+<p class="copy">© 2026 Simplex Media</p>
 </div>
 </footer>
-<script>/* opened as a file: the pages need their full file names */
-if (location.protocol === "file:") for (const a of document.querySelectorAll("a")) { const h = a.getAttribute("href"); if (h === "./") a.href = "index.html"; else if (/^(clip-create|privacy|tos)$/.test(h)) a.href = h + ".html"; }</script>
+<script>
+const burger = document.querySelector(".burger"), site = document.querySelector("header.site");
+const menu = open => { site.classList.toggle("open", open); burger.setAttribute("aria-expanded", open); };
+burger.onclick = () => menu(!site.classList.contains("open"));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && site.classList.contains("open")) { menu(false); burger.focus(); } });
+document.addEventListener("click", e => { if (!e.target.closest(".bar") || e.target.closest(".menu a")) menu(false); });
+/* opened as a file: the pages need their full file names */
+if (location.protocol === "file:") for (const a of document.querySelectorAll("a")) { const h = a.getAttribute("href"); if (h.startsWith("./")) a.href = "index.html" + h.slice(2); else if (/^(clip-create|privacy|tos)$/.test(h)) a.href = h + ".html"; }
+</script>
 </body>
 </html>
