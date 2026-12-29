@@ -73,13 +73,8 @@ dd { margin: 0 0 14px; color: var(--soft); }
 .plain { font-weight: 700; padding-block: 12px; }
 
 /* Front page */
-.front .hero { padding-bottom: 0; }
+.front .hero { padding-bottom: 0; grid-template-columns: minmax(0, 1fr); }
 .front .say { padding-bottom: clamp(40px, 7vw, 96px); }
-.posts { align-self: end; }
-.posts .p1, .posts .p2, .posts .p3 { animation: rise .9s cubic-bezier(.2, .8, .2, 1) both; }
-.posts .p1 { animation-delay: .12s; }
-.posts .p3 { animation-delay: .2s; }
-@keyframes rise { from { transform: translateY(60px); } }
 .front main p { color: var(--soft); }
 .front main .deep p { color: var(--band-soft); }
 .deep { --band-soft: #c3d6d1; background: var(--deep); color: #f7f4e6; margin-top: clamp(56px, 8vw, 104px); padding-block: clamp(52px, 7vw, 96px) !important; }
@@ -124,8 +119,7 @@ footer nav a { padding-block: 6px; }
 
 @media (max-width: 900px) {
   .hero, .feature { grid-template-columns: minmax(0, 1fr); }
-  .front .say { padding-bottom: 0; }
-  .posts { max-width: 560px; margin-inline: auto; }
+  .front .say { padding-bottom: 44px; }
   .track { grid-template-columns: 1fr 1fr; }
   .track li, .track li:first-child, .track li:last-child { border-radius: 0; }
   .policy { grid-template-columns: minmax(0, 68ch); gap: 18px; }
