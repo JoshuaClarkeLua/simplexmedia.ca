@@ -119,7 +119,11 @@ section h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.035em; line-
 .sheet li { padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.45; } .sheet li:last-child { padding-bottom: 0; }
 
 /* SimpleClip */
-.name { display: flex; align-items: center; gap: clamp(10px, 1.3vw, 18px); max-width: 560px; filter: drop-shadow(0 0 34px #1db57490); }
+.name { position: relative; max-width: 560px; }
+.name, .sc-glow { display: flex; align-items: center; gap: clamp(10px, 1.3vw, 18px); }
+/* the glow is a blurred copy behind: Safari can draw anything with a filter on it blurry, so the logo itself has none */
+.sc-glow { position: absolute; inset: 0; fill: #1db574; opacity: .565; filter: blur(34px); pointer-events: none; }
+.name > svg { position: relative; }
 .name svg { display: block; height: auto; }
 .sc-mark { flex: 0 0 15.5%; min-width: 0; }
 .sc-name { flex: 1; min-width: 0; }
