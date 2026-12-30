@@ -119,6 +119,8 @@ section h2 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.035em; line-
 .sheet li { padding: 14px 0; border-top: 1px solid var(--line); line-height: 1.45; } .sheet li:last-child { padding-bottom: 0; }
 
 /* SimpleClip */
+.name { max-width: 560px; filter: drop-shadow(0 0 34px #1db57490); }
+.name svg { display: block; width: 100%; height: auto; }
 .steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px clamp(20px, 2.6vw, 36px); }
 .steps li { border-top: 4px solid var(--ink); padding-top: 20px; }
 .steps h3 { font-size: 1.35rem; margin-bottom: 10px; }
